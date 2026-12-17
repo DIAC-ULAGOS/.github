@@ -1,0 +1,46 @@
+name: Reportar un error
+description: Algo no funciona como debería.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: que_pasa
+    attributes:
+      label: Qué pasa
+      description: Qué ocurre y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Entrar a ...
+        2. Hacer clic en ...
+        3. Aparece ...
+    validations:
+      required: true
+  - type: dropdown
+    id: entorno
+    attributes:
+      label: Dónde ocurre
+      options:
+        - Producción
+        - Desarrollo (local)
+        - Ambos
+        - No sé
+    validations:
+      required: true
+  - type: input
+    id: modulo
+    attributes:
+      label: Módulo o página
+      placeholder: "ej.: asistencia_programas"
+  - type: textarea
+    id: error
+    attributes:
+      label: Mensaje de error
+      description: Texto del error, de la consola del navegador o del log. Se formatea como código.
+      render: shell
+  - type: markdown
+    attributes:
+      value: "**No incluyas datos personales** (RUT, nombres, correos o teléfonos de estudiantes) ni capturas que los muestren. Si hacen falta para reproducir el error, compártelos por un canal interno."
